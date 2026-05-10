@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Báo Giá Website – ALPHA FREELANCE</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue-50:  #EFF6FF;
+  --blue-100: #DBEAFE;
+  --blue-200: #BFDBFE;
+  --blue-400: #60A5FA;
+  --blue-500: #3B82F6;
+  --blue-600: #2563EB;
+  --blue-700: #1D4ED8;
+  --blue-900: #1E3A8A;
+  --cyan-500: #06B6D4;
+  --gray-50:  #F8FAFC;
+  --gray-100: #F1F5F9;
+  --gray-200: #E2E8F0;
+  --gray-300: #CBD5E1;
+  --gray-400: #94A3B8;
+  --gray-500: #64748B;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1E293B;
+  --gray-900: #0F172A;
+  --white: #FFFFFF;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--white);
+  color: var(--gray-800);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--blue-600);
+  color: #fff;
+  text-align: center;
+  padding: 9px 24px;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.3px;
+}
+.topbar strong { margin: 0 6px; }
+
+/* ── HEADER ── */
+.site-header {
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gray-200);
+  padding: 14px 0;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.07);
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+.brand { display: flex; align-items: center; gap: 13px; }
+.brand-logo {
+  width: 42px; height: 42px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue-600), var(--blue-700));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 800; color: #fff;
+  box-shadow: 0 4px 12px rgba(37,99,235,0.28); flex-shrink: 0;
+}
+.brand-name { font-family: 'Sora', sans-serif; font-size: 17px; font-weight: 800; color: var(--gray-900); line-height: 1.2; }
+.brand-tag  { font-size: 11px; color: var(--gray-500); margin-top: 1px; }
+
+.header-meta { display: flex; align-items: center; gap: 10px; }
+.qchip {
+  font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
+  color: var(--blue-600); background: var(--blue-50);
+  border: 1px solid var(--blue-200); padding: 5px 13px; border-radius: 20px;
+}
+.dchip { font-size: 12px; color: var(--gray-500); }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(160deg, var(--white) 0%, #EFF6FF 55%, var(--white) 100%);
+  padding: 72px 0 56px; text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content:''; position:absolute; top:-80px; right:-100px;
+  width:420px; height:420px; border-radius:50%;
+  background:radial-gradient(circle, rgba(59,130,246,.07), transparent 70%);
+  pointer-events:none;
+}
+.hero::after {
+  content:''; position:absolute; bottom:-60px; left:-80px;
+  width:320px; height:320px; border-radius:50%;
+  background:radial-gradient(circle, rgba(6,182,212,.05), transparent 70%);
+  pointer-events:none;
+}
+.eyebrow {
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:11.5px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--blue-600); background:var(--blue-50);
+  border:1px solid var(--blue-200); padding:6px 18px; border-radius:30px; margin-bottom:28px;
+}
+.eyebrow .dot { width:6px; height:6px; border-radius:50%; background:var(--blue-500); animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.75)} }
+
+.hero h1 {
+  font-family:'Sora',sans-serif;
+  font-size:clamp(28px,5.5vw,52px); font-weight:800;
+  color:var(--gray-900); line-height:1.12; letter-spacing:-1px; margin-bottom:16px;
+}
+.hero h1 .hl {
+  background:linear-gradient(90deg,var(--blue-600),var(--cyan-500));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.hero-desc { max-width:500px; margin:0 auto 28px; font-size:16px; color:var(--gray-500); line-height:1.75; }
+.hero-meta {
+  display:inline-flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:center;
+  font-size:13px; color:var(--gray-500);
+  border-top:1px solid var(--gray-200); padding-top:20px; margin-top:4px;
+}
+.hero-meta strong { color:var(--gray-700); }
+.sep { color:var(--gray-300); }
+
+/* ── CONTEXT STRIP ── */
+.ctx-strip {
+  background:var(--gray-50); border-top:1px solid var(--gray-200); border-bottom:1px solid var(--gray-200); padding:16px 0;
+}
+.ctx-inner { display:flex; align-items:center; justify-content:center; gap:32px; flex-wrap:wrap; }
+.ctx-item { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--gray-600); font-weight:500; }
+.ctx-ic {
+  width:30px; height:30px; border-radius:7px;
+  background:var(--white); border:1px solid var(--gray-200);
+  display:flex; align-items:center; justify-content:center; font-size:14px;
+  box-shadow:0 1px 3px rgba(15,23,42,.06);
+}
+
+/* ── SECTION HEADER ── */
+.section-header { text-align:center; padding:56px 0 40px; }
+.s-label {
+  font-size:11px; letter-spacing:2.5px; text-transform:uppercase;
+  color:var(--blue-600); font-weight:600; font-family:'JetBrains Mono',monospace;
+  margin-bottom:10px; display:block;
+}
+.s-title {
+  font-family:'Sora',sans-serif;
+  font-size:clamp(22px,4vw,34px); font-weight:800;
+  color:var(--gray-900); letter-spacing:-.5px;
+}
+.s-title span { color:var(--blue-600); }
+
+/* ── PRICING ── */
+.pricing-section { padding:0 0 72px; }
+.pricing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:24px; }
+
+/* ── PLAN CARD ── */
+.plan-card {
+  border-radius:20px; border:1.5px solid var(--gray-200);
+  background:var(--white); overflow:hidden; position:relative;
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+  box-shadow:0 1px 4px rgba(15,23,42,.06);
+}
+.plan-card:hover { transform:translateY(-5px); box-shadow:0 12px 40px rgba(15,23,42,.12); border-color:var(--gray-300); }
+.plan-card.featured { border-color:var(--blue-500); box-shadow:0 8px 32px rgba(37,99,235,.2); }
+.plan-card.featured:hover { box-shadow:0 16px 52px rgba(37,99,235,.28); }
+
+.f-badge {
+  position:absolute; top:20px; right:-1px;
+  background:linear-gradient(90deg,var(--blue-700),var(--blue-500));
+  color:#fff; font-size:10.5px; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+  padding:5px 16px 5px 12px; border-radius:20px 0 0 20px;
+}
+.card-stripe { height:4px; }
+.plan-card:not(.featured) .card-stripe { background:var(--gray-200); }
+.plan-card.featured .card-stripe { background:linear-gradient(90deg,var(--blue-600),var(--cyan-500)); }
+
+.card-head { padding:28px 28px 20px; border-bottom:1px solid var(--gray-100); }
+.plan-icon {
+  width:46px; height:46px; border-radius:12px; margin-bottom:16px;
+  display:flex; align-items:center; justify-content:center; font-size:22px;
+  background:var(--blue-50); border:1px solid var(--blue-100);
+}
+.plan-name { font-family:'Sora',sans-serif; font-size:22px; font-weight:800; color:var(--gray-900); margin-bottom:6px; }
+.plan-desc { font-size:13.5px; color:var(--gray-500); line-height:1.65; }
+
+.price-row { margin-top:22px; display:flex; align-items:baseline; gap:3px; }
+.p-num {
+  font-family:'Sora',sans-serif;
+  font-size:clamp(26px,4vw,36px); font-weight:800; color:var(--blue-600); letter-spacing:-1px;
+}
+.plan-card.featured .p-num {
+  background:linear-gradient(90deg,var(--blue-600),var(--cyan-500));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.p-cur { font-size:17px; font-weight:700; color:var(--gray-400); }
+.p-sub { font-size:11.5px; color:var(--gray-400); margin-top:4px; font-family:'JetBrains Mono',monospace; }
+
+/* ── DEMO PREVIEW BLOCK ── */
+.demo-block {
+  margin:20px 28px 0;
+  border:1.5px solid var(--gray-200); border-radius:14px; overflow:hidden;
+  transition:border-color .2s ease;
+}
+.demo-block:hover { border-color:var(--blue-300); }
+.plan-card.featured .demo-block { border-color:var(--blue-200); }
+
+.browser-bar {
+  background:var(--gray-100); padding:8px 13px;
+  display:flex; align-items:center; gap:10px;
+  border-bottom:1px solid var(--gray-200);
+}
+.b-dots { display:flex; gap:5px; }
+.b-dot { width:9px; height:9px; border-radius:50%; }
+.b-dot.r { background:#FC5F5A; }
+.b-dot.y { background:#FDBB2D; }
+.b-dot.g { background:#24C026; }
+.b-url {
+  flex:1; background:var(--white); border:1px solid var(--gray-300);
+  border-radius:6px; padding:4px 10px;
+  font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--gray-500);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  display:flex; align-items:center; gap:5px;
+}
+.b-url .lk { font-size:10px; color:var(--blue-500); }
+
+.demo-frame {
+  display:block; width:100%; height:180px;
+  border:none; pointer-events:none; background:var(--gray-50);
+}
+.demo-foot {
+  background:var(--white); border-top:1px solid var(--gray-100);
+  padding:10px 14px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.demo-foot span { font-size:11.5px; color:var(--gray-500); font-weight:500; }
+.demo-link {
+  font-size:11.5px; font-weight:700; color:var(--blue-600); text-decoration:none;
+  display:flex; align-items:center; gap:4px; transition:gap .2s;
+}
+.demo-link:hover { gap:7px; }
+
+/* ── FEATURES ── */
+.card-body { padding:24px 28px; }
+.fg { margin-bottom:20px; }
+.fg-title {
+  font-size:10px; letter-spacing:2px; text-transform:uppercase;
+  color:var(--gray-400); font-family:'JetBrains Mono',monospace; font-weight:500;
+  margin-bottom:12px; display:flex; align-items:center; gap:10px;
+}
+.fg-title::after { content:''; flex:1; height:1px; background:var(--gray-100); }
+.fl { list-style:none; display:flex; flex-direction:column; gap:9px; }
+.fi-item { display:flex; align-items:flex-start; gap:10px; font-size:13.5px; line-height:1.5; }
+.fi-ic {
+  width:19px; height:19px; border-radius:5px; flex-shrink:0; margin-top:1px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:10px; font-weight:700;
+  background:#ECFDF5; color:#059669; border:1px solid #D1FAE5;
+}
+.plan-card.featured .fi-ic { background:var(--blue-50); color:var(--blue-600); border-color:var(--blue-100); }
+.ft { color:var(--gray-800); font-weight:600; }
+.fd { color:var(--gray-400); font-size:12px; font-weight:400; }
+
+/* ── CTA ── */
+.card-foot { padding:0 28px 28px; }
+.cta-btn {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  width:100%; padding:13px; border-radius:12px;
+  font-size:14px; font-weight:700; letter-spacing:.3px;
+  cursor:pointer; text-decoration:none;
+  transition:all .25s ease; border:1.5px solid var(--blue-200);
+  color:var(--blue-600); background:var(--white);
+}
+.cta-btn:hover { background:var(--blue-50); border-color:var(--blue-400); }
+.plan-card.featured .cta-btn {
+  background:linear-gradient(135deg,var(--blue-600),var(--blue-500));
+  color:#fff; border-color:transparent;
+  box-shadow:0 4px 18px rgba(37,99,235,.35);
+}
+.plan-card.featured .cta-btn:hover {
+  box-shadow:0 6px 26px rgba(37,99,235,.45); transform:translateY(-1px);
+}
+
+/* ── COMPARE ── */
+.compare-section { background:var(--gray-50); border-top:1px solid var(--gray-200); border-bottom:1px solid var(--gray-200); padding:0 0 72px; }
+.cmp-wrap { overflow-x:auto; }
+.cmp-table { width:100%; border-collapse:collapse; min-width:540px; }
+.cmp-table thead th {
+  padding:13px 18px; text-align:left; font-size:13px; font-weight:700;
+  color:var(--gray-500); background:var(--gray-100); border-bottom:1.5px solid var(--gray-200);
+}
+.cmp-table thead th.ph { text-align:center; color:var(--blue-700); font-family:'Sora',sans-serif; font-size:14px; }
+.cmp-table thead th sub { display:block; font-size:11px; color:var(--gray-400); font-weight:500; margin-top:2px; font-family:'Plus Jakarta Sans',sans-serif; }
+.cmp-table tbody tr { border-bottom:1px solid var(--gray-100); transition:background .15s; }
+.cmp-table tbody tr:hover { background:var(--blue-50); }
+.cmp-table tbody tr.cat { background:var(--white) !important; }
+.cmp-table tbody td { padding:11px 18px; font-size:13.5px; color:var(--gray-600); vertical-align:middle; }
+.cmp-table tbody td.fn { color:var(--gray-700); font-weight:500; }
+.cmp-table tbody tr.cat td { padding:14px 18px 6px; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--blue-600); font-weight:700; font-family:'JetBrains Mono',monospace; }
+.cc { text-align:center; }
+.cy { color:#059669; font-size:18px; }
+.cb { color:var(--blue-500); font-size:18px; }
+.cn { color:var(--gray-300); font-size:18px; }
+
+/* ── INFO ── */
+.info-section { padding:60px 0 72px; }
+.info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px; }
+.info-card {
+  background:var(--white); border:1.5px solid var(--gray-200); border-radius:16px; padding:24px;
+  transition:box-shadow .25s,border-color .25s;
+}
+.info-card:hover { box-shadow:0 4px 16px rgba(15,23,42,.09); border-color:var(--blue-200); }
+.ii { width:40px; height:40px; border-radius:10px; margin-bottom:14px; background:var(--blue-50); border:1px solid var(--blue-100); display:flex; align-items:center; justify-content:center; font-size:18px; }
+.info-card h4 { font-size:14px; font-weight:700; color:var(--gray-900); margin-bottom:8px; }
+.info-card p { font-size:13px; color:var(--gray-500); line-height:1.7; }
+.info-card p strong { color:var(--blue-600); font-weight:600; }
+
+/* ── FOOTER ── */
+.site-footer { background:var(--gray-900); color:#fff; padding:52px 0 36px; }
+.foot-inner { display:flex; justify-content:space-between; align-items:flex-start; gap:40px; flex-wrap:wrap; margin-bottom:36px; }
+.fl-logo { display:flex; align-items:center; gap:11px; margin-bottom:11px; }
+.fl-icon { width:38px; height:38px; border-radius:9px; background:linear-gradient(135deg,var(--blue-600),var(--blue-700)); display:flex; align-items:center; justify-content:center; font-family:'Sora',sans-serif; font-size:16px; font-weight:800; color:#fff; }
+.fl-name { font-family:'Sora',sans-serif; font-size:16px; font-weight:800; color:#fff; }
+.foot-brand p { font-size:13px; color:#94A3B8; line-height:1.7; max-width:260px; }
+.foot-contact dt { font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:#64748B; margin-bottom:3px; font-family:'JetBrains Mono',monospace; }
+.foot-contact dd { font-size:13.5px; color:#CBD5E1; margin-bottom:16px; }
+.foot-contact dd a { color:var(--blue-400); text-decoration:none; }
+.foot-contact dd a:hover { color:var(--blue-300); }
+.foot-div { height:1px; background:#1E293B; margin-bottom:22px; }
+.foot-bot { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.foot-bot p { font-size:12px; color:#475569; }
+.foot-qchip { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--blue-400); background:rgba(37,99,235,.12); border:1px solid rgba(37,99,235,.25); padding:4px 12px; border-radius:20px; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(22px)} to{opacity:1;transform:translateY(0)} }
+.eyebrow             { animation:fadeUp .5s ease both; }
+.hero h1             { animation:fadeUp .52s .07s ease both; }
+.hero-desc           { animation:fadeUp .52s .13s ease both; }
+.hero-meta           { animation:fadeUp .52s .19s ease both; }
+.plan-card:nth-child(1) { animation:fadeUp .5s .05s ease both; }
+.plan-card:nth-child(2) { animation:fadeUp .5s .16s ease both; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:680px){
+  .header-meta{display:none;}
+  .ctx-inner{gap:16px;}
+  .card-head,.card-body,.card-foot{padding-left:18px;padding-right:18px;}
+  .demo-block{margin-left:18px;margin-right:18px;}
+  .foot-inner{flex-direction:column;gap:24px;}
+  .foot-bot{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span>Tài liệu báo giá</span><strong>·</strong>
+  <span>ALPHA FREELANCE – Giải pháp phần mềm doanh nghiệp</span><strong>·</strong>
+  <span>Mã: BG-ERP-2026-001</span>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">α</div>
+        <div>
+          <div class="brand-name">ALPHA FREELANCE</div>
+          <div class="brand-tag">Giải pháp phần mềm doanh nghiệp</div>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="qchip">BG-ERP-2026-001</span>
+        <span class="dchip">📅 Tháng 5, 2026</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow"><div class="dot"></div>Báo giá dịch vụ thiết kế website</div>
+    <h1>Thiết kế &amp; triển khai<br/><span class="hl">Website chuyên nghiệp</span></h1>
+    <p class="hero-desc">Giải pháp website tối ưu cho doanh nghiệp lụa &amp; vải polyester — từ Startup đến Business hoàn chỉnh.</p>
+    <div class="hero-meta">
+      <strong>Khách hàng:</strong>
+      <span>Doanh nghiệp Lụa &amp; Vải Polyester</span>
+      <span class="sep">·</span>
+      <span>Mã BG: <strong>BG-ERP-2026-001</strong></span>
+      <span class="sep">·</span>
+      <span>Hà Trọng Mạnh Tường</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTEXT STRIP -->
+<div class="ctx-strip">
+  <div class="container">
+    <div class="ctx-inner">
+      <div class="ctx-item"><div class="ctx-ic">🧵</div>Lụa &amp; Vải Polyester</div>
+      <div class="ctx-item"><div class="ctx-ic">🔒</div>SSL bảo mật</div>
+      <div class="ctx-item"><div class="ctx-ic">📱</div>Responsive đa thiết bị</div>
+      <div class="ctx-item"><div class="ctx-ic">⚙️</div>Admin quản trị</div>
+      <div class="ctx-item"><div class="ctx-ic">🌐</div>Google Dịch</div>
+      <div class="ctx-item"><div class="ctx-ic">📦</div>Bàn giao mã nguồn</div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section class="pricing-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="s-label">— Bảng báo giá chi tiết —</span>
+      <div class="s-title">Chọn gói phù hợp với <span>doanh nghiệp</span></div>
+    </div>
+    <div class="pricing-grid">
+
+      <!-- STARTUP -->
+      <div class="plan-card">
+        <div class="card-stripe"></div>
+        <div class="card-head">
+          <div class="plan-icon">🌱</div>
+          <div class="plan-name">Website Startup</div>
+          <div class="plan-desc">Nền tảng vững chắc để bắt đầu hiện diện online. Đầy đủ chức năng giới thiệu, tin tức &amp; quản trị cơ bản.</div>
+          <div class="price-row">
+            <div class="p-num">4.899.000</div>
+            <div class="p-cur">₫</div>
+          </div>
+          <div class="p-sub">// Trọn gói · Bàn giao toàn bộ mã nguồn</div>
+        </div>
+
+        <!-- DEMO PREVIEW -->
+        <div class="demo-block">
+          <div class="browser-bar">
+            <div class="b-dots"><div class="b-dot r"></div><div class="b-dot y"></div><div class="b-dot g"></div></div>
+            <div class="b-url"><span class="lk">🔒</span>floristspace.vn</div>
+          </div>
+          <iframe class="demo-frame" src="https://floristspace.vn/" title="Demo Website Startup – floristspace.vn" scrolling="no" loading="lazy"></iframe>
+          <div class="demo-foot">
+            <span>🌐 Demo giao diện tham khảo</span>
+            <a class="demo-link" href="https://floristspace.vn/" target="_blank" rel="noopener">Xem trực tiếp →</a>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="fg">
+            <div class="fg-title">Kỹ thuật &amp; Bảo mật</div>
+            <ul class="fl">
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">SSL Certificate</span> <span class="fd">— Mã hóa HTTPS toàn trang</span></div></li>
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">Responsive Design</span> <span class="fd">— Mobile · Tablet · Desktop</span></div></li>
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">Tối ưu tốc độ tải trang</span></div></li>
+            </ul>
+          </div>
+          <div class="fg">
+            <div class="fg-title">Tính năng người dùng</div>
+            <ul class="fl">
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">Đăng ký hội nhóm</span> <span class="fd">— Form tham gia, quản lý thành viên</span></div></li>
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">Pop-up Banner</span> <span class="fd">— Khuyến mãi, thông báo nổi bật</span></div></li>
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">Form Liên hệ</span> <span class="fd">— Gửi email tự động</span></div></li>
+            </ul>
+          </div>
+          <div class="fg">
+            <div class="fg-title">Hệ thống quản trị Admin</div>
+            <ul class="fl">
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">Admin Panel</span> <span class="fd">— Đăng, sửa, xóa tin tức</span></div></li>
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">Quản lý Banner &amp; Hình ảnh</span></div></li>
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">Quản lý Thành viên</span></div></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-foot">
+          <a href="tel:0703098480" class="cta-btn">📞 Liên hệ báo giá ngay</a>
+        </div>
+      </div>
+
+      <!-- BUSINESS -->
+      <div class="plan-card featured">
+        <div class="f-badge">✦ Phổ biến nhất</div>
+        <div class="card-stripe"></div>
+        <div class="card-head">
+          <div class="plan-icon">🚀</div>
+          <div class="plan-name">Website Business</div>
+          <div class="plan-desc">Giải pháp thương mại điện tử hoàn chỉnh. Tích hợp bán hàng, hội viên &amp; đa ngôn ngữ cho doanh nghiệp lụa &amp; vải.</div>
+          <div class="price-row">
+            <div class="p-num">8.899.000</div>
+            <div class="p-cur">₫</div>
+          </div>
+          <div class="p-sub">// Trọn gói · Bàn giao toàn bộ mã nguồn</div>
+        </div>
+
+        <!-- DEMO PREVIEW -->
+        <div class="demo-block">
+          <div class="browser-bar">
+            <div class="b-dots"><div class="b-dot r"></div><div class="b-dot y"></div><div class="b-dot g"></div></div>
+            <div class="b-url"><span class="lk">🔒</span>ivymoda.com</div>
+          </div>
+          <iframe class="demo-frame" src="https://ivymoda.com/" title="Demo Website Business – ivymoda.com" scrolling="no" loading="lazy"></iframe>
+          <div class="demo-foot">
+            <span>🛒 Demo giao diện tham khảo</span>
+            <a class="demo-link" href="https://ivymoda.com/" target="_blank" rel="noopener">Xem trực tiếp →</a>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="fg">
+            <div class="fg-title">Kỹ thuật &amp; Bảo mật</div>
+            <ul class="fl">
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">SSL Certificate</span> <span class="fd">— Giao dịch an toàn tuyệt đối</span></div></li>
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">Responsive Design</span> <span class="fd">— Tối ưu mua hàng trên mobile</span></div></li>
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">Google Dịch</span> <span class="fd">— Đa ngôn ngữ tự động</span></div></li>
+            </ul>
+          </div>
+          <div class="fg">
+            <div class="fg-title">Tính năng bán hàng</div>
+            <ul class="fl">
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">Giỏ hàng thông minh</span> <span class="fd">— Thêm, xóa, cập nhật số lượng</span></div></li>
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">Tìm kiếm sản phẩm</span> <span class="fd">— Theo tên, loại vải, màu sắc</span></div></li>
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">Pop-up Banner</span> <span class="fd">— Flash sale, khuyến mãi đặc biệt</span></div></li>
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">Đăng ký hội viên</span> <span class="fd">— Tích điểm, ưu đãi thành viên</span></div></li>
+            </ul>
+          </div>
+          <div class="fg">
+            <div class="fg-title">Hệ thống quản trị Admin</div>
+            <ul class="fl">
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">Admin Panel đầy đủ</span> <span class="fd">— Đơn hàng, sản phẩm, khách hàng</span></div></li>
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">Quản lý danh mục vải</span> <span class="fd">— Lụa, Polyester, Sợi tổng hợp...</span></div></li>
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">Quản lý hội viên &amp; đơn hàng</span></div></li>
+              <li class="fi-item"><div class="fi-ic">✓</div><div><span class="ft">Báo cáo doanh thu</span> <span class="fd">— Thống kê trực quan</span></div></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-foot">
+          <a href="tel:0703098480" class="cta-btn">🚀 Tư vấn &amp; triển khai ngay</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="compare-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="s-label">— So sánh chi tiết —</span>
+      <div class="s-title">Tính năng <span>từng gói</span></div>
+    </div>
+    <div class="cmp-wrap">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th style="width:52%">Tính năng</th>
+            <th class="ph" style="width:24%">Website Startup<sub>4.899.000₫</sub></th>
+            <th class="ph" style="width:24%">Website Business<sub>8.899.000₫</sub></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="cat"><td colspan="3">🔒 Kỹ thuật &amp; Bảo mật</td></tr>
+          <tr><td class="fn">SSL Certificate (HTTPS)</td><td class="cc"><span class="cy">✓</span></td><td class="cc"><span class="cb">✓</span></td></tr>
+          <tr><td class="fn">Responsive Mobile / Tablet / PC</td><td class="cc"><span class="cy">✓</span></td><td class="cc"><span class="cb">✓</span></td></tr>
+          <tr><td class="fn">Tối ưu tốc độ tải trang</td><td class="cc"><span class="cy">✓</span></td><td class="cc"><span class="cb">✓</span></td></tr>
+          <tr><td class="fn">Google Dịch đa ngôn ngữ</td><td class="cc"><span class="cn">—</span></td><td class="cc"><span class="cb">✓</span></td></tr>
+          <tr class="cat"><td colspan="3">👥 Tính năng người dùng</td></tr>
+          <tr><td class="fn">Form Liên hệ (gửi email tự động)</td><td class="cc"><span class="cy">✓</span></td><td class="cc"><span class="cb">✓</span></td></tr>
+          <tr><td class="fn">Đăng ký hội nhóm / hội viên</td><td class="cc"><span class="cy">✓</span></td><td class="cc"><span class="cb">✓</span></td></tr>
+          <tr><td class="fn">Pop-up Banner khuyến mãi</td><td class="cc"><span class="cy">✓</span></td><td class="cc"><span class="cb">✓</span></td></tr>
+          <tr><td class="fn">Tìm kiếm sản phẩm</td><td class="cc"><span class="cn">—</span></td><td class="cc"><span class="cb">✓</span></td></tr>
+          <tr><td class="fn">Giỏ hàng thông minh</td><td class="cc"><span class="cn">—</span></td><td class="cc"><span class="cb">✓</span></td></tr>
+          <tr><td class="fn">Tích điểm &amp; ưu đãi hội viên</td><td class="cc"><span class="cn">—</span></td><td class="cc"><span class="cb">✓</span></td></tr>
+          <tr class="cat"><td colspan="3">⚙️ Hệ thống quản trị Admin</td></tr>
+          <tr><td class="fn">Admin Panel đăng / sửa tin tức</td><td class="cc"><span class="cy">✓</span></td><td class="cc"><span class="cb">✓</span></td></tr>
+          <tr><td class="fn">Quản lý banner &amp; hình ảnh</td><td class="cc"><span class="cy">✓</span></td><td class="cc"><span class="cb">✓</span></td></tr>
+          <tr><td class="fn">Quản lý danh mục sản phẩm vải</td><td class="cc"><span class="cn">—</span></td><td class="cc"><span class="cb">✓</span></td></tr>
+          <tr><td class="fn">Quản lý đơn hàng &amp; khách hàng</td><td class="cc"><span class="cn">—</span></td><td class="cc"><span class="cb">✓</span></td></tr>
+          <tr><td class="fn">Báo cáo doanh thu &amp; thống kê</td><td class="cc"><span class="cn">—</span></td><td class="cc"><span class="cb">✓</span></td></tr>
+          <tr class="cat"><td colspan="3">📦 Bàn giao &amp; Hỗ trợ</td></tr>
+          <tr><td class="fn">Bàn giao toàn bộ mã nguồn</td><td class="cc"><span class="cy">✓</span></td><td class="cc"><span class="cb">✓</span></td></tr>
+          <tr><td class="fn">Hỗ trợ sau bàn giao 30 ngày</td><td class="cc"><span class="cy">✓</span></td><td class="cc"><span class="cb">✓</span></td></tr>
+          <tr><td class="fn">Hướng dẫn sử dụng Admin</td><td class="cc"><span class="cy">✓</span></td><td class="cc"><span class="cb">✓</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section class="info-section">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-card"><div class="ii">📋</div><h4>Quy trình làm việc</h4><p>Tư vấn → Chốt yêu cầu → Thiết kế UI → Lập trình → Kiểm thử → Bàn giao &amp; hướng dẫn.</p></div>
+      <div class="info-card"><div class="ii">⏱️</div><h4>Thời gian triển khai</h4><p>Website Startup: <strong>7 – 10 ngày</strong><br/>Website Business: <strong>14 – 21 ngày</strong></p></div>
+      <div class="info-card"><div class="ii">💳</div><h4>Điều khoản thanh toán</h4><p>Đặt cọc <strong>50%</strong> khi bắt đầu.<br/>Thanh toán <strong>50%</strong> còn lại khi bàn giao.</p></div>
+      <div class="info-card"><div class="ii">🛡️</div><h4>Cam kết dịch vụ</h4><p>Hỗ trợ kỹ thuật <strong>30 ngày</strong> miễn phí sau bàn giao. Bảo hành lỗi phát sinh từ hệ thống.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <div class="fl-logo"><div class="fl-icon">α</div><div class="fl-name">ALPHA FREELANCE</div></div>
+        <p>Giải pháp phần mềm doanh nghiệp<br/>Thiết kế &amp; triển khai website startup &amp; business</p>
+      </div>
+      <dl class="foot-contact">
+        <dt>Địa chỉ</dt><dd>26/17 Nguyễn Văn Lượng, Gò Vấp, TP. HCM</dd>
+        <dt>Liên hệ</dt><dd><a href="tel:0703098480">0703 098 480</a> – Hà Trọng Mạnh Tường</dd>
+        <dt>Phạm vi dịch vụ</dt><dd>Website · ERP · Phần mềm quản lý</dd>
+      </dl>
+    </div>
+    <div class="foot-div"></div>
+    <div class="foot-bot">
+      <p>© 2026 ALPHA FREELANCE · Báo giá có hiệu lực 30 ngày kể từ ngày phát hành.</p>
+      <span class="foot-qchip">BG-ERP-2026-001</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
